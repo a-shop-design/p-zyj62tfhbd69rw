@@ -1,0 +1,95 @@
+/* ============ 見た目の型：ナチュラル・斜めの帯（body.tm-slope）— 下層ページの部品 ============
+ * demo.css の部品（見出し・カード・ボタン・表・よくある質問など）を、SEGA-建匠さまの完全版デモの見た目に合わせる。
+ * 淡い緑がかった地、点2つ＋日本語＋緑の英字の見出し、白い角丸の箱、黒い線と小さな影の長丸ボタン（丸い矢印）。
+ * トップ・ヘッダー・フッター・ページ見出しは demo-slope.css。
+ */
+.tm-slope { font-family: 'Noto Sans JP', sans-serif; color: var(--ink); letter-spacing: .04em; --r: 22px; --en: var(--sg-en); }
+.tm-slope h1, .tm-slope h2, .tm-slope h3 { font-family: var(--sg-jp); font-weight: 700; letter-spacing: .06em; }
+.tm-slope .en { font-family: var(--sg-en); font-weight: 600; letter-spacing: .04em; }
+.tm-slope main { overflow-x: clip; }
+.tm-slope .wrap { max-width: 1180px; padding: 0 40px; }
+@media (max-width: 768px) { .tm-slope .wrap { padding: 0 20px; } }
+
+/* ヘッダーは最初は文書の流れにのせて、その下からヒーロー・見出しを重ねる（上の「デモです」帯とぶつけない） */
+.tm-slope .sg-site-header:not(.is-fixed) { position: relative; margin-bottom: calc(-1 * var(--sg-hd)); }
+.tm-slope .demo-bar { position: relative; z-index: 101; }
+
+/* ---------- 見出し：点2つ＋日本語＋その下に緑の英字（左寄せ） ---------- */
+.tm-slope .sec-head { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding-left: 26px; margin-bottom: 48px; }
+.tm-slope .sec-head .en { order: 2; margin-top: 6px; font-size: clamp(14px, 1.46vw, 20px); color: var(--main); text-transform: none; letter-spacing: .04em; }
+.tm-slope .sec-head h2 { order: 1; position: relative; font-size: clamp(24px, 2.8vw, 38px); line-height: 1.45; color: var(--ink); }
+.tm-slope .sec-head h2::after { display: none; }
+.tm-slope .sec-head h2::before { content: ''; position: absolute; left: -26px; top: calc(.72em - 12px); width: 9px; height: 24px;
+  background: radial-gradient(circle at 50% 4.5px, var(--main) 4px, transparent 4.6px), radial-gradient(circle at 50% 19.5px, var(--lime) 4px, transparent 4.6px); }
+.tm-slope .sec-head .sec-lead { order: 3; margin: 18px 0 0; max-width: 760px; color: var(--ink); }
+.tm-slope .sec-dark .sec-head h2, .tm-slope .sec-band .sec-head h2 { color: #fff; }
+.tm-slope .sec-dark .sec-head .en, .tm-slope .sec-band .sec-head .en { color: var(--lime); }
+.tm-slope .sec-dark .sec-head h2::before, .tm-slope .sec-band .sec-head h2::before { background: radial-gradient(circle at 50% 4.5px, #fff 4px, transparent 4.6px), radial-gradient(circle at 50% 19.5px, var(--lime) 4px, transparent 4.6px); }
+.tm-slope .h-lg, .tm-slope .big-quote { font-family: var(--sg-jp); font-weight: 700; color: var(--ink); }
+.tm-slope .sec-dark .h-lg, .tm-slope .sec-dark .big-quote { color: #fff; }
+.tm-slope .sample-note { color: var(--sub); }
+
+/* ---------- 地の色：淡い緑がかった白 → 白の面を交互に。濃い面は深い緑 ---------- */
+.tm-slope .sec { padding: 110px 0; }
+.tm-slope .sec-tint { background: #fff; }
+.tm-slope .sec-dark, .tm-slope .sec-band { background: var(--main); }
+.tm-slope .sec-band .band-bg, .tm-slope .sec-band .cta-bg { opacity: .18; }
+@media (max-width: 768px) { .tm-slope .sec { padding: 76px 0; } }
+
+/* ---------- ボタン：白地に黒い線と小さな影、右に緑の丸い矢印 ---------- */
+.tm-slope .btn { justify-content: space-between; gap: 18px; min-height: 54px; padding: 8px 12px 8px 28px; border-radius: 999px; font-weight: 500; letter-spacing: .06em; box-shadow: 3px 4px 0 rgba(63, 61, 59, .12); transition: transform .25s, box-shadow .25s, background .25s; }
+.tm-slope .btn:hover { transform: translate(1px, 2px); box-shadow: 1px 1px 0 rgba(63, 61, 59, .12); }
+.tm-slope .btn .ic { flex: none; width: 30px; height: 30px; padding: 8px; border-radius: 50%; background: var(--main); color: #fff; }
+.tm-slope .btn-line { background: #fff; border: 1px solid var(--ink); color: var(--ink); }
+.tm-slope .btn-line:hover { background: #fff; color: var(--ink); }
+.tm-slope .btn-main { background: var(--accent); border: 1px solid var(--accent); color: #fff; font-weight: 700; }
+.tm-slope .btn-main:hover { background: var(--accent-d); border-color: var(--accent-d); }
+.tm-slope .btn-main .ic { background: #fff; color: var(--accent); }
+.tm-slope .sec-dark .btn-line, .tm-slope .sec-band .btn-line, .tm-slope .btn-glass { background: #fff; border-color: #fff; color: var(--ink); backdrop-filter: none; }
+.tm-slope .more { text-align: left; }
+
+/* ---------- 白い角丸の箱 ---------- */
+.tm-slope .card, .tm-slope .reason, .tm-slope .voice, .tm-slope .faq, .tm-slope .steps li, .tm-slope .benefit, .tm-slope .staff, .tm-slope .license-card, .tm-slope .plan, .tm-slope .interview {
+  border-radius: var(--r); box-shadow: none; border: 1px solid color-mix(in srgb, var(--main) 14%, transparent); }
+.tm-slope .card:hover { transform: translateY(-4px); box-shadow: 0 16px 30px -22px color-mix(in srgb, var(--dark) 50%, transparent); }
+.tm-slope .card-body h3 { font-size: 17px; line-height: 1.6; }
+.tm-slope .card-img .tag, .tm-slope .tag { background: #fff; border: 1px solid var(--main); color: var(--main); border-radius: 999px; font-weight: 500; }
+.tm-slope .reason-num { color: color-mix(in srgb, var(--lime) 45%, #fff); font-family: var(--sg-en); font-weight: 700; }
+.tm-slope .reason h3 { border-left: 0; padding-left: 0; }
+.tm-slope .reason h3::before { content: ''; display: inline-block; width: 8px; height: 8px; margin: 0 10px .18em 0; border-radius: 50%; background: var(--main); box-shadow: 13px 0 0 var(--lime); margin-right: 22px; }
+.tm-slope .steps li::before, .tm-slope .flow-num { font-family: var(--sg-en); font-weight: 700; color: var(--main); }
+.tm-slope .steps li:not(:last-child)::after { background: var(--lime); }
+.tm-slope .faq summary::after { content: ''; width: 30px; height: 30px; right: 18px; border-radius: 50%; background: var(--main) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.tm-slope .faq summary .q, .tm-slope .qa-q { color: var(--main); }
+.tm-slope .qa-q { border-left-color: var(--lime); }
+.tm-slope .table { border-radius: var(--r); overflow: hidden; }
+.tm-slope .table tr:first-child th, .tm-slope .table tr:first-child td { border-top: 0; }
+.tm-slope .table th { color: var(--main); background: color-mix(in srgb, var(--main) 6%, #fff); }
+.tm-slope .chips span, .tm-slope .chips li { border-radius: 999px; background: #fff; border: 1px solid color-mix(in srgb, var(--main) 50%, transparent); color: var(--ink); }
+.tm-slope .split-img img { border-radius: var(--r); box-shadow: none; }
+.tm-slope .split-img::before { background: var(--lime); opacity: .35; inset: 22px -18px -18px 22px; }
+.tm-slope .service-card { border-radius: var(--r); }
+.tm-slope .num-val { font-family: var(--sg-en); color: var(--main); }
+.tm-slope .ch, .tm-slope .ch-w { color: var(--main); }
+
+/* 途中のお問い合わせの帯：深い緑に黄緑の斜め */
+.tm-slope .cta-inline { background: var(--main); border-radius: var(--r); overflow: hidden; }
+.tm-slope .cta-inline::before { background: var(--lime); opacity: .9; clip-path: polygon(78% 0, 100% 0, 100% 100%, 62% 100%); }
+.tm-slope .cta-inline .btn-main { background: var(--accent); }
+
+/* トップのヒーロー下に続く、紹介ブロック（demo.css の部品）の地 */
+.tm-slope .sg-lower { position: relative; background: var(--bg); }
+.tm-slope .sg-lower > .sec:nth-child(even) { background: #fff; }
+
+/* 右下の固定ボタン（demo.js のスマホ下の帯）は slope の丸いバッジと重ならないよう、スマホのときだけ出す */
+@media (min-width: 769px) { .tm-slope .sticky-cta { display: none !important; } }
+@media (max-width: 768px) { .tm-slope .sg-float-cta { bottom: 78px; } }
+
+/* ヒーローの縦書きの見出し：いちばん長い行の字数（--cl）に合わせて小さくし、下の「PICK UP」とぶつけない */
+.tm-slope .sg-hero-catch h1 { font-size: min(48px, 3.34vw, calc(58vw / var(--cl, 10) / 1.17)); }
+@media (max-width: 768px) { .tm-slope .sg-hero-catch h1 { font-size: min(6.3vw, calc(90vw / var(--cl, 10) / 1.14)); } }
+
+/* 流れる写真の列：写真3枚×4回くり返し（半分ずつ流れるので、列の高さより短くなって空白が出ない）。速さは元と同じ */
+.tm-slope .sg-pcol-in { animation-duration: 140s; }
+.tm-slope .sg-pcol:nth-child(2) .sg-pcol-in { animation-duration: 160s; }
+.tm-slope .sg-pcol:nth-child(3) .sg-pcol-in { animation-duration: 150s; }

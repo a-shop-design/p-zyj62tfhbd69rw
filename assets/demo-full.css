@@ -1,0 +1,84 @@
+/* 完全版（集客＋採用の会社サイト）だけの見た目。full.mjs */
+.fh { position: sticky; }
+.fh .header-inner { justify-content: space-between; }
+.fh .logo { white-space: nowrap; flex: 0 0 auto; }
+.fh-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.fh-nav { display: flex; align-self: stretch; margin-left: auto; align-items: stretch; }
+.fh-g { position: relative; display: flex; align-items: stretch; }
+.fh-g > button, .fh-one { display: flex; align-items: center; padding: 0 clamp(8px, 1.05vw, 17px); border: 0; background: none; font: inherit; font-size: 15px; font-weight: 700; color: var(--ink); cursor: pointer; white-space: nowrap; text-decoration: none; }
+.fh-g > button::after { content: ''; width: 7px; height: 7px; margin-left: 8px; border: solid var(--main); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.fh-g:hover > button, .fh-g.on > button, .fh-one:hover, .fh-one[aria-current] { color: var(--main); }
+.fh-sub { position: absolute; top: 100%; left: 50%; min-width: 232px; padding: 10px; background: #fff; border-top: 3px solid var(--main); box-shadow: 0 20px 40px -18px color-mix(in srgb, var(--dark) 45%, transparent); opacity: 0; visibility: hidden; transform: translate(-50%, 8px); transition: .22s; }
+.fh-g:hover .fh-sub, .fh-g:focus-within .fh-sub { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.fh-sub a { display: block; padding: 11px 14px; font-size: 15px; font-weight: 500; color: var(--ink); text-decoration: none; }
+.fh-sub a:hover, .fh-sub a[aria-current] { background: var(--tint); color: var(--main); }
+.fh-tel { display: none; }
+.fh-ctas { display: flex; align-self: stretch; margin-left: 12px; }
+.fh-cta { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 118px; background: var(--main); color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; line-height: 1.5; white-space: nowrap; }
+.fh-cta.is-entry { background: var(--dark); }
+.fh-cta:hover { filter: brightness(1.12); }
+.fh-cta small { font-family: var(--en, Poppins); font-size: 11px; letter-spacing: .14em; color: var(--hl2, #ffec8f); }
+.fh-btn { display: none; }
+.gs .tm-clean.is-top .fh.site-header:not(.scrolled) { background: #fff; }
+
+.fe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.fe-card { position: relative; display: block; min-height: 400px; overflow: hidden; color: #fff; text-decoration: none; background: var(--dark); }
+.fe-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.fe-card:hover img { transform: scale(1.06); }
+.fe-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, color-mix(in srgb, var(--dark) 94%, transparent) 22%, color-mix(in srgb, var(--dark) 18%, transparent) 85%); }
+.fe-in { position: absolute; z-index: 1; inset: auto 0 0; padding: 26px 24px; display: flex; flex-direction: column; gap: 8px; }
+.fe-in small { font-family: var(--en, Poppins); letter-spacing: .14em; font-size: 12px; color: var(--hl2, #ffec8f); }
+.fe-in b { font-size: clamp(20px, 1.8vw, 25px); line-height: 1.5; }
+.fe-in > span { font-size: 15px; line-height: 1.8; padding-right: 48px; }
+.fe-in i { position: absolute; right: 22px; bottom: 26px; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--main); }
+.fe-in i svg { width: 20px; height: 20px; }
+
+.fr { background: var(--tint); }
+.fr-in { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.fr-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.fr-txt h2 { font-size: clamp(26px, 3vw, 40px); line-height: 1.5; margin: 6px 0 18px; }
+.fr-txt ul { list-style: none; padding: 0; margin: 20px 0 28px; display: grid; gap: 10px; }
+.fr-txt li { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.fr-txt li svg { width: 20px; height: 20px; color: var(--main); flex: 0 0 auto; }
+.fr-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.ff-in { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 28px; align-items: start; }
+.ff-g p { font-weight: 700; margin: 0 0 10px; }
+.ff-g a { display: block; padding: 5px 0; font-size: 14px; color: inherit; opacity: .82; text-decoration: none; }
+.ff-g a:hover { opacity: 1; text-decoration: underline; }
+.sticky-cta.fs { display: none; }
+
+@media (max-width: 1180px) {
+  .fh-btn { display: block; position: relative; align-self: stretch; width: 64px; background: var(--main); cursor: pointer; flex: 0 0 auto; }
+  .fh-btn span, .fh-btn span::before, .fh-btn span::after { content: ''; position: absolute; width: 20px; height: 2px; background: #fff; transition: transform .3s; }
+  .fh-btn span { left: 22px; top: 50%; } .fh-btn span::before { left: 0; top: -7px; } .fh-btn span::after { left: 0; top: 7px; }
+  .fh-toggle:checked ~ .fh-btn span { background: transparent; }
+  .fh-toggle:checked ~ .fh-btn span::before { transform: translateY(7px) rotate(45deg); }
+  .fh-toggle:checked ~ .fh-btn span::after { transform: translateY(-7px) rotate(-45deg); }
+  .fh-ctas { margin-left: auto; }
+  .fh-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100vh - 110px); max-height: calc(100dvh - 110px); overflow: auto; overscroll-behavior: contain; padding: 18px 20px 90px; background: #fff; box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .4); }
+  .fh-toggle:checked ~ .fh-nav { display: block; }
+  .fh-g { display: block; margin-bottom: 18px; }
+  .fh-g > button { padding: 6px 0; color: var(--main); pointer-events: none; }
+  .fh-g > button::after { display: none; }
+  .fh-sub { position: static; opacity: 1; visibility: visible; transform: none !important; box-shadow: none; padding: 0; min-width: 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; }
+  .fh-sub a { padding: 12px 4px; border-bottom: 1px solid var(--line); }
+  .fh-one { padding: 12px 0; margin-bottom: 14px; color: var(--main); border-bottom: 1px solid var(--line); }
+  .fh-tel { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px; font-weight: 700; color: var(--main); border: 2px solid var(--main); text-decoration: none; }
+  .fh-tel svg { width: 20px; height: 20px; }
+  .ff-in { grid-template-columns: 1fr 1fr; }
+  .ff-co { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .fh-ctas { display: none; }
+  .fh .logo { font-size: 17px; }
+  .fe-grid, .fr-in { grid-template-columns: 1fr; }
+  .fe-card { min-height: 270px; }
+  .fr-btns .btn { width: 100%; justify-content: center; }
+  .sticky-cta.fs { display: flex; }
+}
+
+/* 下にスクロールしてヘッダーが隠れたら、開いたメニューも一緒に閉じる */
+.fh.hide .fh-sub { opacity: 0; visibility: hidden; }
+/* 明るい写真の上でも、工事の名前が読めるようにする */
+.service-card .service-over { text-shadow: 0 1px 10px color-mix(in srgb, var(--dark) 85%, transparent); background: linear-gradient(to top, color-mix(in srgb, var(--dark) 92%, transparent), color-mix(in srgb, var(--dark) 45%, transparent) 75%, transparent); }

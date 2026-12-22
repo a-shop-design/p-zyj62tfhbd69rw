@@ -1,0 +1,94 @@
+/* デモの感想（3択）。会社のサイト部分と見分けがつくよう、型に関係なく同じ見た目にする */
+.feel { background: #fff; color: #1d2433; border-top: 1px solid #d9dde5; padding: 72px 20px 88px; font-family: 'Noto Sans JP', sans-serif; letter-spacing: 0; position: relative; z-index: 5; }
+.feel-in { max-width: 680px; margin: 0 auto; }
+.feel h2 { margin: 0 0 12px; font-family: inherit; font-size: clamp(24px, 5vw, 32px); font-weight: 900; line-height: 1.5; color: inherit; letter-spacing: 0; text-align: left; }
+.feel p { margin: 0; }
+.feel-lead { font-size: 16px; line-height: 1.9; color: #3c4557; margin-bottom: 24px !important; }
+.feel-btns { display: grid; gap: 12px; }
+.feel button { font: inherit; color: inherit; cursor: pointer; }
+.feel .feel-btns a { display: flex; align-items: center; box-sizing: border-box; color: #1d2433; text-decoration: none; font-weight: 700; min-height: 68px; padding: 16px 22px; text-align: left; font-size: 18px; background: #fff; border: 2px solid #1d2433; border-radius: 12px; transition: background .2s, color .2s; }
+.feel .feel-btns a:hover { background: #1d2433; color: #fff; }
+.feel .feel-btns a[data-feel='no'] { border-color: #c5cad5; color: #5a6375; }
+.feel .feel-btns a[data-feel='no']:hover { background: #5a6375; border-color: #5a6375; color: #fff; }
+.feel :focus-visible { outline: 3px solid #2f6fed; outline-offset: 3px; }
+.feel [hidden] { display: none !important; }
+.feel-steps { list-style: none; counter-reset: s; margin: 0 0 28px; padding: 0; }
+.feel-steps li { counter-increment: s; position: relative; padding: 0 0 22px 48px; }
+.feel-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: #1d2433; color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 15px; }
+.feel-steps li:not(:last-child)::after { content: ''; position: absolute; left: 15px; top: 36px; bottom: 4px; width: 2px; background: #d9dde5; }
+.feel-steps b { display: block; font-size: 17px; line-height: 32px; }
+.feel-steps span { display: block; font-size: 15px; line-height: 1.8; color: #3c4557; }
+.feel-line, .feel-send { display: block; width: 100%; box-sizing: border-box; padding: 18px 20px; border: 0; border-radius: 12px; font-size: 18px !important; font-weight: 900; text-align: center; text-decoration: none; }
+.feel-line { background: #06c755; color: #fff; }
+.feel-line:hover { background: #05b04b; color: #fff; }
+.feel .feel-send { background: #1d2433; color: #fff; }
+.feel .feel-send:disabled { background: #e3e6ec; color: #6b7384; cursor: not-allowed; }
+.feel-mail { text-align: center; margin-top: 16px !important; font-size: 15px; }
+.feel a:not(.feel-line) { color: #1a56b8; text-decoration: underline; }
+.feel-wishes { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 24px; }
+.feel-wishes label { position: relative; cursor: pointer; }
+.feel-wishes input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.feel-wishes span { display: block; padding: 12px 18px; border: 2px solid #c5cad5; border-radius: 999px; font-size: 16px; font-weight: 700; }
+.feel-wishes input:checked + span { background: #1d2433; border-color: #1d2433; color: #fff; }
+.feel-wishes input:focus-visible + span { outline: 3px solid #2f6fed; outline-offset: 3px; }
+.feel-small { margin-top: 40px !important; font-size: 12px; line-height: 1.8; color: #6b7384; }
+/* 右下の3択（2026-12-22）。どのページでもいつも出しておき、いちばん下の感想の欄が見えている間だけ隠す */
+.feel-fab { position: fixed; right: 20px; bottom: 20px; z-index: 80; font-family: 'Noto Sans JP', sans-serif; letter-spacing: 0; color: #1d2433; transition: opacity .3s, transform .3s, visibility .3s; }
+.feel-fab.off { opacity: 0; visibility: hidden; transform: translateY(16px); }
+.ff-card { position: relative; box-sizing: border-box; width: 232px; padding: 14px 14px 10px; background: #fff; border: 1px solid #d9dde5; border-radius: 16px; box-shadow: 0 16px 40px -14px rgba(0, 0, 0, .45); }
+.ff-ttl { margin: 0 26px 10px 2px !important; font-size: 14px; font-weight: 900; line-height: 1.5; }
+.ff-min { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: #eef0f4; color: #5a6375; font: 700 16px/28px sans-serif; cursor: pointer; }
+.ff-min:hover { background: #dfe3ea; }
+.ff-btns { display: grid; gap: 7px; }
+.feel-fab .ff-btns a { display: block; padding: 10px 12px; border: 2px solid #1d2433; border-radius: 10px; background: #fff; color: #1d2433; font-size: 14px; font-weight: 700; line-height: 1.4; text-align: center; text-decoration: none; transition: background .2s, color .2s; }
+.feel-fab .ff-btns a[data-feel='good'] { background: #1d2433; color: #fff; }
+.feel-fab .ff-btns a:hover { background: #2f3a52; border-color: #2f3a52; color: #fff; }
+.feel-fab .ff-btns a[data-feel='no'] { border-color: #c5cad5; color: #5a6375; }
+.feel-fab .ff-btns a[data-feel='no']:hover { background: #5a6375; border-color: #5a6375; color: #fff; }
+.ff-note { margin: 8px 0 0 !important; font-size: 11px; line-height: 1.5; color: #6b7384; text-align: center; }
+.ff-open { display: none; width: 64px; height: 64px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: #1d2433; color: #fff; font: 900 14px/1 'Noto Sans JP', sans-serif; cursor: pointer; box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .55); }
+.ff-open:hover { background: #2f3a52; }
+.feel-fab.is-min .ff-card { display: none; }
+.feel-fab.is-min .ff-open { display: block; }
+.feel-fab :focus-visible { outline: 3px solid #2f6fed; outline-offset: 3px; }
+/* 右下は感想の場所にする（会社のサイト側の浮いているボタンは出さない） */
+body:has(.feel-fab) .float-cta, body:has(.feel-fab) .sg-float-cta { display: none !important; }
+/* 感想の欄では、会社のサイト側の「無料見積もり」ボタンを隠す（押すところを1つにする） */
+html.feel-on .float-cta { opacity: 0; visibility: hidden; pointer-events: none; }
+@media (max-width: 860px) {
+  .feel { padding: 56px 20px 72px; }
+  .feel-fab { right: 10px; bottom: 10px; }
+  .ff-card { width: 196px; padding: 11px 11px 8px; border-radius: 14px; }
+  .ff-ttl { font-size: 13px; margin-bottom: 8px !important; }
+  .ff-btns { gap: 6px; }
+  .feel-fab .ff-btns a { padding: 8px 10px; font-size: 13px; }
+  .ff-note { font-size: 10px; margin-top: 6px !important; }
+  body:has(.sg-sp-bar) .feel-fab { bottom: 72px; }
+  body:has(.feel) { padding-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .feel-fab, .feel-btns a, .ff-btns a { transition: none; } }
+
+/* ありがとうページ（demo/thanks/） */
+.thanks { margin: 0; background: #fff; line-height: 1.7; }
+.thanks .feel { border: 0; padding-top: 56px; min-height: 100vh; box-sizing: border-box; }
+.thanks h1 { margin: 0 0 20px; font-size: clamp(25px, 6.4vw, 34px); font-weight: 900; line-height: 1.5; word-break: auto-phrase; text-wrap: balance; }
+.thanks .feel h2 { font-size: clamp(20px, 5vw, 24px); margin-bottom: 18px; }
+.thanks section { margin: 0 0 56px; }
+.thanks .th-wish { padding-bottom: 40px; border-bottom: 1px solid #d9dde5; margin-bottom: 40px; }
+.th-sent:not(:empty) { font-weight: 700; line-height: 1.9; }
+.feel .th-report { display: block; padding: 20px; border-radius: 12px; background: #1d2433; color: #fff; font-size: 18px; font-weight: 900; text-align: center; text-decoration: none; }
+.feel .th-report:hover { background: #2f3a52; }
+.th-back { text-align: center; font-size: 15px; }
+
+/* ボタンに見せるリンク（文中リンクの青・下線より優先） */
+.feel .feel-in .feel-btns a { color: #1d2433; text-decoration: none; }
+.feel .feel-in .feel-btns a[data-feel='no'] { color: #5a6375; }
+.feel .feel-in a.th-report, .feel .feel-in a.th-report:hover { color: #fff; text-decoration: none; }
+.feel .feel-send { font-weight: 900; }
+
+.feel-memo { display: block; margin: 0 0 20px; }
+.feel-memo span { display: block; margin-bottom: 10px; font-size: 16px; font-weight: 700; }
+.feel-memo textarea { width: 100%; box-sizing: border-box; padding: 14px 16px; border: 2px solid #c5cad5; border-radius: 12px; font: 16px/1.7 'Noto Sans JP', sans-serif; color: inherit; background: #fff; resize: vertical; }
+.feel-memo textarea::placeholder { color: #6b7384; }
+.thanks .th-deal { margin: 0 0 24px; padding: 18px 20px; border-radius: 12px; background: #fff1b8; font-size: 17px; line-height: 1.8; }
+.thanks .th-deal b { font-size: 1.25em; font-weight: 900; color: #c21f1f; }
