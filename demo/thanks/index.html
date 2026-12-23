@@ -22,16 +22,23 @@
     <p class="feel-lead" data-only="no" hidden>お忙しいなか、デモをご覧いただきありがとうございました。<br>こちらから営業のご連絡をすることはありません。</p>
 
     <section class="th-wish" data-only="other" hidden>
-      <h2>どんな感じが見たいですか？</h2>
-      <p class="feel-lead">近いものを選んでください（いくつでも）。</p>
-      <div class="feel-wishes"><label><input type="checkbox" value="もっとかっこよく"><span>もっとかっこよく</span></label><label><input type="checkbox" value="もっとやわらかい感じに"><span>もっとやわらかい感じに</span></label><label><input type="checkbox" value="もっとシンプルに"><span>もっとシンプルに</span></label><label><input type="checkbox" value="写真を多めに"><span>写真を多めに</span></label><label><input type="checkbox" value="色を変えたい"><span>色を変えたい</span></label><label><input type="checkbox" value="載せる内容を変えたい"><span>載せる内容を変えたい</span></label></div>
-      <label class="feel-memo"><span>ほかにもあれば、ご自由にお書きください</span><textarea rows="4" maxlength="300" placeholder="例：施工事例をもっと大きく見せたい"></textarea></label>
-      <button type="button" class="feel-send" disabled>この希望を送る</button>
-      <p class="th-sent" role="status"></p>
+      <button type="button" class="tw-any" data-wish="おまかせ">おまかせで別のデザインも見てみたい</button>
+      <p class="tw-note" role="status">別のデザインのデモサイトを作成して、<br>メールでお送りいたします。</p>
+      <div class="tw-list"><button type="button" data-wish="もっとかっこよく">もっとかっこよく</button><button type="button" data-wish="もっと優しい雰囲気">もっと優しい雰囲気</button><button type="button" data-wish="もっと誠実に">もっと誠実に</button></div>
+      <button type="button" class="tw-open" aria-expanded="false" aria-controls="tw-memo">ほかの希望を書く</button>
+      <div id="tw-memo" hidden>
+        <label class="feel-memo"><span>ご自由にお書きください</span><textarea rows="3" maxlength="300" placeholder="例：施工事例をもっと大きく見せたい"></textarea></label>
+        <button type="button" class="feel-send" disabled>この希望を送る</button>
+      </div>
+      <div class="tw-price">
+        <h2>LINE追加で<br><b>制作費が6分の1！？</b></h2>
+        <a class="th-report" href="../../#price">料金とサービスを確認する</a>
+        <p>※期限あり。サポートプランへのご加入が条件です。</p>
+      </div>
     </section>
 
     <div data-only="good other">
-      <section class="th-main">
+      <section class="th-main" data-only="good">
         <p class="feel-lead">もしご導入を検討いただける場合は、こちらから御社の現状診断と、サービス内容・ご費用をご確認いただけます。</p>
         <p class="th-deal">いまなら、期間内のLINE追加で<b>制作費が6分の1</b>になる特別価格でご案内しております。</p>
         <a class="th-report" href="../../">診断レポートを見る</a>
